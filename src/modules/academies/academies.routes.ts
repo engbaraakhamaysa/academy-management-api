@@ -1,3 +1,4 @@
+import { settlementsRoutes } from "../settlements/settlements.routes.js";
 import { receiptsRoutes } from "../receipts/receipts.routes.js";
 import { enrollmentsRoutes } from "../enrollments/enrollments.routes.js";
 import { cohortsRoutes } from "../cohorts/cohorts.routes.js";
@@ -40,3 +41,5 @@ academyRoutes.use(
 );
 
 academyRoutes.use("/:academyId/receipts", requireMembership, receiptsRoutes);
+
+academyRoutes.use("/:academyId", requireMembership, settlementsRoutes);

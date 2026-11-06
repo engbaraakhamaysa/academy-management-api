@@ -1,3 +1,4 @@
+import { dependentMovements } from "../settlements/settlements.repository.js";
 import { createHash } from "node:crypto";
 import { db } from "../../db/client.js";
 import { HttpError } from "../../shared/http.js";
@@ -94,6 +95,17 @@ export async function voidReceipt(
     const current = await repository.get(academyId, id, tx);
     if (current.status !== "confirmed")
       throw new HttpError(409, "Receipt already void");
+    if (
+      await dependentMovements(
+        tx,
+        academyId,
+        current.allocations.map((a) => a.enrollmentId),
+      )
+    )
+      throw new HttpError(
+        409,
+        "Settle dependent credit transfers and refunds first",
+      );
     return repository.markVoid(tx, academyId, id, userId, reason);
   });
 }

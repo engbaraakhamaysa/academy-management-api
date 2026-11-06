@@ -1,3 +1,4 @@
+import { studentMovements } from "../settlements/settlements.repository.js";
 import { and, eq } from "drizzle-orm";
 import { db } from "../../db/client.js";
 import {
@@ -89,6 +90,24 @@ export async function balances(
       a.enrollmentId,
       (paid.get(a.enrollmentId) ?? 0n) + cents(a.amount),
     );
+  const movements = await studentMovements(academyId, studentId, tx);
+  for (const c of movements.creditTransfers)
+    if (c.status === "active") {
+      paid.set(
+        c.fromEnrollmentId,
+        (paid.get(c.fromEnrollmentId) ?? 0n) - cents(c.amount),
+      );
+      paid.set(
+        c.toEnrollmentId,
+        (paid.get(c.toEnrollmentId) ?? 0n) + cents(c.amount),
+      );
+    }
+  for (const r of movements.refunds)
+    if (r.status === "paid")
+      paid.set(
+        r.enrollmentId,
+        (paid.get(r.enrollmentId) ?? 0n) - cents(r.amount),
+      );
   return rows.map((row) => {
     const applied = paid.get(row.id) ?? 0n;
     const balance = cents(row.fee) - applied;

@@ -9,3 +9,6 @@ export * from "./enrollments.js";
 export * from "./enrollment-segments.js";
 export * from "./receipts.js";
 export * from "./receipt-allocations.js";
+export * from "./enrollment-events.js";
+export * from "./credit-transfers.js";
+export * from "./refunds.js";
