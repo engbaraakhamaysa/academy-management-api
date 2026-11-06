@@ -35,10 +35,10 @@ npm run dev
 
 Seeding is transactional and repeatable; rerunning it resets these local accounts' password to the supplied value. It requires `NODE_ENV=development`, a loopback `DATABASE_URL` without query parameters, a database name ending in `_local`, and `LOCAL_SEED_DATABASE` equal to that name. Production, test, remote and undesignated targets are rejected before database access. The default local database is `academy_local`; existing installations should create it or explicitly designate another disposable database ending in `_local`.
 
-| Academy | ID | Manager email | Accountant email |
-| --- | --- | --- | --- |
-| One | `10000000-0000-4000-8000-000000000001` | `manager.one@example.test` | `accountant.one@example.test` |
-| Two | `10000000-0000-4000-8000-000000000002` | `manager.two@example.test` | `accountant.two@example.test` |
+| Academy | ID                                     | Manager email              | Accountant email              |
+| ------- | -------------------------------------- | -------------------------- | ----------------------------- |
+| One     | `10000000-0000-4000-8000-000000000001` | `manager.one@example.test` | `accountant.one@example.test` |
+| Two     | `10000000-0000-4000-8000-000000000002` | `manager.two@example.test` | `accountant.two@example.test` |
 
 Each account belongs only to its corresponding academy. Roles are per membership, so one user can have different roles in different academies. The database enforces a unique user/academy pair and the two allowed roles.
 
