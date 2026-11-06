@@ -1,3 +1,7 @@
+import { cohortsRoutes } from "../cohorts/cohorts.routes.js";
+import { coursesRoutes } from "../courses/courses.routes.js";
+import { specialtiesRoutes } from "../specialties/specialties.routes.js";
+import { studentsRoutes } from "../students/students.routes.js";
 import { staffRoutes } from "../staff/staff.routes.js";
 import { Router } from "express";
 import { authenticate } from "../auth/auth.middleware.js";
@@ -14,3 +18,15 @@ academyRoutes.get(
 );
 
 academyRoutes.use("/:academyId", requireMembership, staffRoutes);
+
+academyRoutes.use("/:academyId/students", requireMembership, studentsRoutes);
+
+academyRoutes.use(
+  "/:academyId/specialties",
+  requireMembership,
+  specialtiesRoutes,
+);
+
+academyRoutes.use("/:academyId/courses", requireMembership, coursesRoutes);
+
+academyRoutes.use("/:academyId/cohorts", requireMembership, cohortsRoutes);
