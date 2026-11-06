@@ -4,7 +4,7 @@ import { fixture } from '../../../spec/fixtures.js';
 import { verifyCredential } from './auth-token.js';
 describe('POST /auth/login', () => {
   let data: Awaited<ReturnType<typeof fixture>>;
-  beforeAll(async () => { data = await fixture(); });
+  beforeEach(async () => { data = await fixture(); });
   for (const role of ['manager', 'accountant'] as const) {
     it(`logs in a ${role} with an expiring credential`, async () => {
       const response = await request(app).post('/auth/login').send({ email: data[`${role}Email`].toUpperCase(), password: data.password }).expect(200);

@@ -10,7 +10,7 @@ import { authKey, issueCredential } from '../auth/auth-token.js';
 describe('Academy authorization', () => {
   let data: Awaited<ReturnType<typeof fixture>>;
   let manager: string; let accountant: string;
-  beforeAll(async () => {
+  beforeEach(async () => {
     data = await fixture();
     async function login(email: string) {
       const response = await request(app).post('/auth/login').send({ email, password: data.password }).expect(200);
