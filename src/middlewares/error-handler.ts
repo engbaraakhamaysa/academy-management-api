@@ -1,3 +1,4 @@
+import { HttpError } from "../shared/http.js";
 import { randomUUID } from "node:crypto";
 import type { ErrorRequestHandler } from "express";
 
@@ -57,6 +58,24 @@ export const errorHandler: ErrorRequestHandler = (
   res,
   _next,
 ) => {
+  if (error instanceof HttpError) {
+    res.status(error.status).json({ error: error.message });
+    return;
+  }
+  const cause =
+    error && typeof error === "object"
+      ? (error as { code?: string; cause?: { code?: string } })
+      : {};
+  const code = cause.code ?? cause.cause?.code;
+  if (code && ["23505", "23503", "23514"].includes(code)) {
+    res.status(code === "23505" ? 409 : 400).json({
+      error:
+        code === "23505"
+          ? "Record already exists"
+          : "Invalid relationship or value",
+    });
+    return;
+  }
   const bodyError =
     error && typeof error === "object"
       ? (error as { type?: unknown }).type

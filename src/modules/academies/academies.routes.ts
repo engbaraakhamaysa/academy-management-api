@@ -1,3 +1,4 @@
+import { staffRoutes } from "../staff/staff.routes.js";
 import { Router } from "express";
 import { authenticate } from "../auth/auth.middleware.js";
 import { requireMembership, requireManager } from "./academies.middleware.js";
@@ -11,3 +12,5 @@ academyRoutes.get(
   requireManager,
   memberships,
 );
+
+academyRoutes.use("/:academyId", requireMembership, staffRoutes);
