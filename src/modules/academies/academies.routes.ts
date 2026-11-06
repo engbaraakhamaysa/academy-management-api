@@ -15,42 +15,20 @@ import { authenticate } from "../auth/auth.middleware.js";
 import { requireMembership, requireManager } from "./academies.middleware.js";
 import { memberships, selectedAcademy } from "./academies.controller.js";
 export const academyRoutes = Router();
+const academyScope = Router({ mergeParams: true });
 academyRoutes.use(authenticate);
-academyRoutes.get("/:academyId", requireMembership, selectedAcademy);
-academyRoutes.get(
-  "/:academyId/memberships",
-  requireMembership,
-  requireManager,
-  memberships,
-);
-
-academyRoutes.use("/:academyId", requireMembership, staffRoutes);
-
-academyRoutes.use("/:academyId/students", requireMembership, studentsRoutes);
-
-academyRoutes.use(
-  "/:academyId/specialties",
-  requireMembership,
-  specialtiesRoutes,
-);
-
-academyRoutes.use("/:academyId/courses", requireMembership, coursesRoutes);
-
-academyRoutes.use("/:academyId/cohorts", requireMembership, cohortsRoutes);
-
-academyRoutes.use(
-  "/:academyId/enrollments",
-  requireMembership,
-  enrollmentsRoutes,
-);
-
-academyRoutes.use("/:academyId/receipts", requireMembership, receiptsRoutes);
-
-academyRoutes.use("/:academyId", requireMembership, settlementsRoutes);
-
-academyRoutes.use("/:academyId", requireMembership, teachersRoutes);
-academyRoutes.use("/:academyId/expenses", requireMembership, expensesRoutes);
-
-academyRoutes.use("/:academyId", requireMembership, reportsRoutes);
-
-academyRoutes.use("/:academyId", requireMembership, documentsRoutes);
+academyRoutes.use("/:academyId", requireMembership, academyScope);
+academyScope.get("/", selectedAcademy);
+academyScope.get("/memberships", requireManager, memberships);
+academyScope.use(staffRoutes);
+academyScope.use("/students", studentsRoutes);
+academyScope.use("/specialties", specialtiesRoutes);
+academyScope.use("/courses", coursesRoutes);
+academyScope.use("/cohorts", cohortsRoutes);
+academyScope.use("/enrollments", enrollmentsRoutes);
+academyScope.use("/receipts", receiptsRoutes);
+academyScope.use(settlementsRoutes);
+academyScope.use(teachersRoutes);
+academyScope.use("/expenses", expensesRoutes);
+academyScope.use(reportsRoutes);
+academyScope.use(documentsRoutes);

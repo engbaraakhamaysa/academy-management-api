@@ -307,4 +307,22 @@ describe("Transfers, withdrawals, credit and refunds", () => {
       .auth(manager, { type: "bearer" })
       .expect(403);
   });
+  it("serializes a receipt void against a refund without negative balances", async () => {
+    const receipt = await payment();
+    await cheaper();
+    const results = await Promise.all([
+      request(app)
+        .post(`${base()}/receipts/${receipt.id}/void`)
+        .auth(manager, { type: "bearer" })
+        .send({ reason: "Correction" }),
+      request(app)
+        .post(`${base()}/refunds`)
+        .auth(accountant, { type: "bearer" })
+        .send(refundBody()),
+    ]);
+    expect(results.filter((r) => r.status === 409).length).toBe(1);
+    expect(results.filter((r) => [200, 201].includes(r.status)).length).toBe(1);
+    const rows = await balances(data.academyId, finance.student.id);
+    expect(rows.every((r) => !r.applied.startsWith("-"))).toBeTrue();
+  });
 });

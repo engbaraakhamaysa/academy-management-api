@@ -49,7 +49,7 @@ export async function get(academyId: string, id: string, tx: Reader = db) {
   if (!row) throw new HttpError(404, "Enrollment not found");
   return row;
 }
-export async function balances(
+async function readBalances(
   academyId: string,
   studentId: string,
   tx: Reader = db,
@@ -146,4 +146,16 @@ export async function insertEnrollment(
     enteredOn: cohort.startsOn,
   });
   return enrollment;
+}
+
+export async function balances(
+  academyId: string,
+  studentId: string,
+  tx?: Reader,
+) {
+  if (tx) return readBalances(academyId, studentId, tx);
+  return db.transaction(
+    (snapshot) => readBalances(academyId, studentId, snapshot),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
 }

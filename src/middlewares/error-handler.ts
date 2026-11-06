@@ -43,7 +43,7 @@ function diagnostic(error: unknown) {
             .filter((line) => /^\s+at /.test(line))
             .join("\n")
             .matchAll(
-              /(?:\/|\()(src\/(?:modules\/(?:auth|academies)\/[a-z.-]+|db\/[a-z.-]+|middlewares\/[a-z.-]+|app|server)\.[jt]s:\d+:\d+)/g,
+              /(?:\/|\()(src\/(?:modules\/(?:auth|academies|staff|students|specialties|courses|cohorts|enrollments|receipts|settlements|teachers|expenses|reports|documents)\/[a-z.-]+|db\/[a-z.-]+|middlewares\/[a-z.-]+|app|server)\.[jt]s:\d+:\d+)/g,
             ),
         ]
           .map((match) => match[1])

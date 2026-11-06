@@ -192,4 +192,43 @@ describe("Teachers, time and payments", () => {
       .send({ ...payBody(), teacherId: other.teacher.id })
       .expect(404);
   });
+  it("deduplicates concurrent retries of the same teacher payment", async () => {
+    await request(app)
+      .post(`${base()}/teaching-time`)
+      .auth(manager, { type: "bearer" })
+      .send(timeBody())
+      .expect(201);
+    const input = payBody("90.00");
+    const results = await Promise.all([
+      request(app)
+        .post(`${base()}/teacher-payments`)
+        .auth(manager, { type: "bearer" })
+        .send(input),
+      request(app)
+        .post(`${base()}/teacher-payments`)
+        .auth(accountant, { type: "bearer" })
+        .send(input),
+    ]);
+    expect(results.map((r) => r.status)).toEqual([201, 201]);
+    expect(results[0]!.body.id).toBe(results[1]!.body.id);
+    const statement = await request(app)
+      .get(`${base()}/teachers/${teaching.teacher.id}/statement`)
+      .auth(manager, { type: "bearer" })
+      .expect(200);
+    expect(statement.body.payments.length).toBe(1);
+    expect(statement.body.outstanding).toBe("0.00");
+  });
+  it("serializes concurrent time entries under the daily limit", async () => {
+    const results = await Promise.all([
+      request(app)
+        .post(`${base()}/teaching-time`)
+        .auth(manager, { type: "bearer" })
+        .send(timeBody(800)),
+      request(app)
+        .post(`${base()}/teaching-time`)
+        .auth(accountant, { type: "bearer" })
+        .send(timeBody(800)),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([201, 409]);
+  });
 });
