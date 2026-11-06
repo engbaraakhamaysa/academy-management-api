@@ -28,12 +28,12 @@ Choose a local password without saving it in source or shell history:
 ```sh
 read -r -s -p 'Local seed password (12+ characters): ' LOCAL_SEED_PASSWORD
 export LOCAL_SEED_PASSWORD
-npm run db:seed
+NODE_ENV=development npm run db:seed
 unset LOCAL_SEED_PASSWORD
 npm run dev
 ```
 
-Seeding is transactional and repeatable; rerunning it resets these local accounts' password to the supplied value. It refuses `NODE_ENV=production`. Run it only against a disposable local database.
+Seeding is transactional and repeatable; rerunning it resets these local accounts' password to the supplied value. It requires `NODE_ENV=development`, a loopback `DATABASE_URL` without query parameters, a database name ending in `_local`, and `LOCAL_SEED_DATABASE` equal to that name. Production, test, remote and undesignated targets are rejected before database access. The default local database is `academy_local`; existing installations should create it or explicitly designate another disposable database ending in `_local`.
 
 | Academy | ID | Manager email | Accountant email |
 | --- | --- | --- | --- |
