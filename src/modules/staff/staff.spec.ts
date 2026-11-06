@@ -44,7 +44,7 @@ describe("Accountant management", () => {
         .auth(token, { type: "bearer" })
         .expect(403);
     } finally {
-      if (userId) await db.delete(users).where(eq(users.id, userId));
+      await db.delete(users).where(eq(users.email, email));
     }
   });
   it("denies accountants, unauthenticated and cross-academy staff writes", async () => {

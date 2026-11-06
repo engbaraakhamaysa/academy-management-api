@@ -8,13 +8,11 @@ import { issueCredential } from "./auth-token.js";
 describe("Authenticated academy discovery", () => {
   it("returns only the authenticated identity and its database memberships", async () => {
     const data = await fixture();
-    await db
-      .insert(academyMemberships)
-      .values({
-        academyId: data.otherAcademyId,
-        userId: data.managerId,
-        role: "accountant",
-      });
+    await db.insert(academyMemberships).values({
+      academyId: data.otherAcademyId,
+      userId: data.managerId,
+      role: "accountant",
+    });
     const result = await request(app)
       .get("/auth/me")
       .auth(await issueCredential(data.managerId), { type: "bearer" })

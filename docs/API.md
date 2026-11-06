@@ -2,6 +2,10 @@
 
 All feature endpoints are under `/academies/:academyId`, require a verified Bearer token and a membership loaded from the database. Both roles can operate the academy except staff management, which requires a manager. Unknown records in an authorized academy return 404; unauthorized academy access returns 403. JSON validation rejects unknown fields. Amounts are ILS decimal strings with two fractional digits. Independently operated branches must be provisioned as separate academies.
 
+## Identity
+
+`POST /auth/login` is unchanged. `GET /auth/me` requires a verified credential and returns `{user:{id,email},memberships:[{academy:{id,name,currency},role}]}`. Use it for academy selection; users never receive other users' credentials or a global academy list.
+
 ## Staff and first manager
 
 Provision each new academy and its first manager with `npm run db:provision-manager`. Set `ACADEMY_NAME`, `MANAGER_EMAIL`, and `MANAGER_PASSWORD` through the environment (read the password with `read -s`, never commit it). This transaction creates a new academy and a new user; existing emails are refused without changing their password. The command prints only the academy ID. Provisioning uses `DATABASE_URL`, so select the intended database deliberately.
@@ -43,7 +47,7 @@ The confirmed withdrawal rule uses calendar days, includes each segment's start 
 
 `POST /teaching-time/:id/void` and `/teacher-payments/:id/void` take `{reason}`. Time already covered by payments cannot be voided until the dependent payments are corrected. Void a payment only for a genuine entry correction/cancelled payment; it restores the outstanding amount and retains the original audit record.
 
-`POST /expenses` takes `{requestId,amount,paidOn,method,category,description}`. `GET /expenses` is paginated; `GET /expenses/:id` reads a record. `POST /expenses/:id/void` takes `{reason}` for an entry correction. Expenses and teacher payments have separate records and cannot be mistaken for student receipts or internal credit movements. Monetary writes use request UUIDs for retry safety. Academies have an immutable ILS currency enforced by the schema in this MVP.
+`POST /expenses` takes `{requestId,amount,paidOn,method,category,description}`. `GET /expenses` is paginated; `GET /expenses/:id` reads a record. `POST /expenses/:id/void` takes `{reason}` for an entry correction. Expenses and teacher payments have separate records and cannot be mistaken for student receipts or internal credit movements. Creation writes for receipts, credits, refunds, time, teacher payments and expenses use request UUIDs for retry safety; void/reversal endpoints reject a second completed action with 409. Academies have an immutable ILS currency enforced by the schema in this MVP.
 
 ## Statements, reports and documents
 

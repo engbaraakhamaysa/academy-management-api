@@ -10,7 +10,9 @@
     "db:seed": "tsx src/db/seed.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:provision-manager": "tsx src/db/provision-manager.ts"
+    "db:provision-manager": "tsx src/db/provision-manager.ts",
+    "build": "tsc",
+    "start": "node dist/src/server.js"
   },
   "keywords": [],
   "author": "",
