@@ -1,3 +1,5 @@
+import { teachersRoutes } from "../teachers/teachers.routes.js";
+import { expensesRoutes } from "../expenses/expenses.routes.js";
 import { settlementsRoutes } from "../settlements/settlements.routes.js";
 import { receiptsRoutes } from "../receipts/receipts.routes.js";
 import { enrollmentsRoutes } from "../enrollments/enrollments.routes.js";
@@ -43,3 +45,6 @@ academyRoutes.use(
 academyRoutes.use("/:academyId/receipts", requireMembership, receiptsRoutes);
 
 academyRoutes.use("/:academyId", requireMembership, settlementsRoutes);
+
+academyRoutes.use("/:academyId", requireMembership, teachersRoutes);
+academyRoutes.use("/:academyId/expenses", requireMembership, expensesRoutes);

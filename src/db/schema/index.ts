@@ -12,3 +12,8 @@ export * from "./receipt-allocations.js";
 export * from "./enrollment-events.js";
 export * from "./credit-transfers.js";
 export * from "./refunds.js";
+export * from "./teachers.js";
+export * from "./cohort-teachers.js";
+export * from "./teaching-time.js";
+export * from "./teacher-payments.js";
+export * from "./expenses.js";

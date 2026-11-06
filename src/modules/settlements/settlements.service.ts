@@ -1,3 +1,4 @@
+import { safeMovement } from "../../shared/ledger.js";
 import { createHash } from "node:crypto";
 import { db } from "../../db/client.js";
 import { HttpError } from "../../shared/http.js";
@@ -18,10 +19,6 @@ import type {
 } from "./settlements.validator.js";
 const hash = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
-export const safeMovement = <T extends { requestHash: string }>(row: T) => {
-  const { requestHash: _hash, ...safe } = row;
-  return safe;
-};
 export async function change(
   academyId: string,
   userId: string,

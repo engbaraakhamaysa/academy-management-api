@@ -1,3 +1,4 @@
+import { safeMovement } from "../../shared/ledger.js";
 import type { RequestHandler } from "express";
 import { context, parse } from "../../shared/http.js";
 import { idInput } from "../../shared/validation.js";
@@ -55,7 +56,7 @@ export const refund: RequestHandler = async (req, res) => {
 };
 export const readRefund: RequestHandler = async (req, res) => {
   res.json(
-    service.safeMovement(
+    safeMovement(
       await repository.findRefund(
         context(res).academyId,
         parse(idInput, req.params.id),
@@ -65,7 +66,7 @@ export const readRefund: RequestHandler = async (req, res) => {
 };
 export const readCredit: RequestHandler = async (req, res) => {
   res.json(
-    service.safeMovement(
+    safeMovement(
       await repository.findCredit(
         context(res).academyId,
         parse(idInput, req.params.id),
