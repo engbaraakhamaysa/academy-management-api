@@ -44,3 +44,17 @@ The confirmed withdrawal rule uses calendar days, includes each segment's start 
 `POST /teaching-time/:id/void` and `/teacher-payments/:id/void` take `{reason}`. Time already covered by payments cannot be voided until the dependent payments are corrected. Void a payment only for a genuine entry correction/cancelled payment; it restores the outstanding amount and retains the original audit record.
 
 `POST /expenses` takes `{requestId,amount,paidOn,method,category,description}`. `GET /expenses` is paginated; `GET /expenses/:id` reads a record. `POST /expenses/:id/void` takes `{reason}` for an entry correction. Expenses and teacher payments have separate records and cannot be mistaken for student receipts or internal credit movements. Monetary writes use request UUIDs for retry safety. Academies have an immutable ILS currency enforced by the schema in this MVP.
+
+## Statements, reports and documents
+
+`GET /students/:id/statement` returns the student, enrollment balances, receipt allocations, credit and refund history, cohort snapshots and settlement events. `totals` contains `fee`, `applied`, `outstanding`, and `credit`. Credit and outstanding are shown separately until explicitly allocated. `GET /reports/outstanding?limit=100&offset=0` lists students with positive outstanding balances, including any separate credit they hold. `GET /teachers/:id/statement` is described above. Statements use a consistent database snapshot.
+
+`GET /reports/monthly?month=2026-01` returns `receipts`, `receiptsByMethod`, `refunds`, `refundReturns`, `teacherPayments`, `expenses`, and `netCashMovement`, all decimal strings. It reports all payment methods, not only physical cash. Dates use the supplied ISO business dates. Net movement equals receipts plus refund returns minus refunds, teacher payments and expenses. Internal credit and fee adjustments never count as new cash. Original cash refunds are counted in their original month, even if recovered in a later month; `refundReturns` counts recoveries in the return month. Voided corrections are excluded; historical summaries reflect current corrected records rather than locked accounting periods.
+
+The following return printable HTML with A4 print styles, escaped text and no scripts:
+
+- `GET /receipts/:id/document` — student receipt, with allocation details and void audit when applicable.
+- `GET /refunds/:id/document` — refund voucher, including any later recovery.
+- `GET /teacher-payments/:id/document` — teacher payment voucher.
+
+Add `?download=true` for an HTML attachment. Open a downloaded document and use the browser's print dialog to print or save as PDF. Native server-generated PDFs are not required to print these documents. Fetch with authorization before opening the resulting Blob URL; never put the Bearer token in a URL. Documents require the same academy membership as JSON endpoints and have `Cache-Control: no-store`.
