@@ -4,7 +4,10 @@
   "scripts": {
     "test": "tsc && jasmine --config=spec/support/jasmine.json",
     "dev": "tsx watch src/server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -12,13 +15,20 @@
   "description": "",
   "type": "module",
   "dependencies": {
-    "express": "^5.3.0"
+    "dotenv": "^18.0.9",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "jose": "^6.2.15",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jasmine": "^7.0.0",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "drizzle-kit": "^0.31.11",
     "jasmine": "^7.0.0",
     "jasmine-spec-reporter": "^7.0.0",
     "supertest": "^7.3.1",
