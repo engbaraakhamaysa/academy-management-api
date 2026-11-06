@@ -1,5 +1,5 @@
 import { db } from '../src/db/client.js';
-import { academies, users, academyMemberships } from '../src/db/schema.js';
+import { academies, users, academyMemberships } from '../src/db/schema/index.js';
 import { hashPassword } from '../src/modules/auth/password.service.js';
 import { randomUUID } from 'node:crypto';
 export async function fixture() {

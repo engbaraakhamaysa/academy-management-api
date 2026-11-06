@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { eq, and } from 'drizzle-orm';
 import { app } from '../../app.js';
 import { db } from '../../db/client.js';
-import { academyMemberships } from '../../db/schema.js';
+import { academyMemberships } from '../../db/schema/index.js';
 import { fixture } from '../../../spec/fixtures.js';
 import { authKey, issueCredential } from '../auth/credential.service.js';
 describe('Academy authorization', () => {

@@ -1,5 +1,5 @@
 import { db, pool } from './client.js';
-import { academies, users, academyMemberships } from './schema.js';
+import { academies, users, academyMemberships } from './schema/index.js';
 import { hashPassword } from '../modules/auth/password.service.js';
 
 try {
