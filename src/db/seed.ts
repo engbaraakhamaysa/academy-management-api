@@ -1,6 +1,6 @@
 import { db, pool } from './client.js';
 import { academies, users, academyMemberships } from './schema/index.js';
-import { hashPassword } from '../modules/auth/password.service.js';
+import { hashPassword } from '../modules/auth/password-hash.js';
 
 try {
   if (process.env.NODE_ENV === 'production') throw new Error('Local seed cannot run in production');

@@ -1,4 +1,4 @@
-import { authKey } from "./modules/auth/credential.service.js";
+import { authKey } from "./modules/auth/auth-token.js";
 import { app } from "./app.js";
 
 authKey();

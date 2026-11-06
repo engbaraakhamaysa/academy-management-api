@@ -1,6 +1,6 @@
 import { findUserByEmail } from './auth.repository.js';
-import { hashPassword, verifyPassword } from './password.service.js';
-import { issueCredential, expiresIn } from './credential.service.js';
+import { hashPassword, verifyPassword } from './password-hash.js';
+import { issueCredential, expiresIn } from './auth-token.js';
 // Perform the same expensive verification for unknown users.
 const dummyHash = hashPassword('unused-' + crypto.randomUUID());
 export async function login(email: string, password: string) {

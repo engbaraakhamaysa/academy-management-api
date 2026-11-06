@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { app } from '../../app.js';
 import { fixture } from '../../../spec/fixtures.js';
-import { verifyCredential } from './credential.service.js';
+import { verifyCredential } from './auth-token.js';
 describe('POST /auth/login', () => {
   let data: Awaited<ReturnType<typeof fixture>>;
   beforeAll(async () => { data = await fixture(); });
