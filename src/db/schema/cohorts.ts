@@ -24,6 +24,7 @@ export const cohorts = pgTable(
   },
   (t) => [
     unique("cohorts_academy_id_unique").on(t.academyId, t.id),
+    unique("cohorts_course_scope").on(t.academyId, t.id, t.courseId),
     foreignKey({
       columns: [t.academyId, t.courseId],
       foreignColumns: [courses.academyId, courses.id],

@@ -15,6 +15,13 @@
       "when": 1793980123638,
       "tag": "0001_violet_shard",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793980333869,
+      "tag": "0002_talented_tomas",
+      "breakpoints": true
     }
   ]
 }

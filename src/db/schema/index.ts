@@ -5,3 +5,7 @@ export * from "./students.js";
 export * from "./specialties.js";
 export * from "./courses.js";
 export * from "./cohorts.js";
+export * from "./enrollments.js";
+export * from "./enrollment-segments.js";
+export * from "./receipts.js";
+export * from "./receipt-allocations.js";

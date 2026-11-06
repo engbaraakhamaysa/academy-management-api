@@ -1,3 +1,5 @@
+import { receiptsRoutes } from "../receipts/receipts.routes.js";
+import { enrollmentsRoutes } from "../enrollments/enrollments.routes.js";
 import { cohortsRoutes } from "../cohorts/cohorts.routes.js";
 import { coursesRoutes } from "../courses/courses.routes.js";
 import { specialtiesRoutes } from "../specialties/specialties.routes.js";
@@ -30,3 +32,11 @@ academyRoutes.use(
 academyRoutes.use("/:academyId/courses", requireMembership, coursesRoutes);
 
 academyRoutes.use("/:academyId/cohorts", requireMembership, cohortsRoutes);
+
+academyRoutes.use(
+  "/:academyId/enrollments",
+  requireMembership,
+  enrollmentsRoutes,
+);
+
+academyRoutes.use("/:academyId/receipts", requireMembership, receiptsRoutes);
