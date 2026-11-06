@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import pg from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import * as schema from './schema.js';
+import * as schema from './schema/index.js';
 
 export function databaseUrl(): string {
   const value = process.env.NODE_ENV === 'test' ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL;

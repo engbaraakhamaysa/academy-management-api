@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import { verifyCredential } from './credential.service.js';
+import { verifyCredential } from './auth-token.js';
 export const authenticate: RequestHandler = async (req, res, next) => {
   const header = req.get('authorization');
   const match = header?.match(/^Bearer ([^\s]+)$/i);

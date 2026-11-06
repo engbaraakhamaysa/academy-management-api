@@ -28,12 +28,12 @@ Choose a local password without saving it in source or shell history:
 ```sh
 read -r -s -p 'Local seed password (12+ characters): ' LOCAL_SEED_PASSWORD
 export LOCAL_SEED_PASSWORD
-npm run db:seed
+NODE_ENV=development npm run db:seed
 unset LOCAL_SEED_PASSWORD
 npm run dev
 ```
 
-Seeding is transactional and repeatable; rerunning it resets these local accounts' password to the supplied value. It refuses `NODE_ENV=production`. Run it only against a disposable local database.
+Seeding is transactional and repeatable; rerunning it resets these local accounts' password to the supplied value. It requires `NODE_ENV=development`, a loopback `DATABASE_URL` without query parameters, a database name ending in `_local`, and `LOCAL_SEED_DATABASE` equal to that name. Production, test, remote and undesignated targets are rejected before database access. The default local database is `academy_local`; existing installations should create it or explicitly designate another disposable database ending in `_local`.
 
 | Academy | ID | Manager email | Accountant email |
 | --- | --- | --- | --- |
@@ -66,6 +66,8 @@ unset TOKEN
 
 `GET /academies/:academyId` returns `{ "academy": { "id": "…", "name": "…" }, "role": "manager" }` (or `accountant`). `GET /academies/:academyId/memberships` returns `{ "memberships": [{ "userId": "…", "email": "…", "role": "manager" }] }` and requires manager access. Repeat login with `accountant.one@example.test`: academy One returns `200`, its memberships endpoint returns `403`, and academy Two returns `403`.
 
-Both protected endpoints return `401` for absent, invalid, tampered or expired credentials, and `403` for missing membership. Insufficient role also returns `403`. Malformed academy UUIDs return `400` after authentication. The signed credential carries identity only; membership and role are loaded from PostgreSQL on every request, so membership removal and role changes apply immediately. All membership queries constrain the selected academy. Responses never include password hashes, passwords or signing secrets. Unexpected errors return a generic `500` without logging request credentials.
+Both protected endpoints return `401` for absent, invalid, tampered or expired credentials, and `403` for missing membership. Insufficient role also returns `403`. Malformed academy UUIDs return `400` after authentication. The signed credential carries identity only; membership and role are loaded from PostgreSQL on every request, so membership removal and role changes apply immediately. All membership queries constrain the selected academy. Responses never include password hashes, passwords or signing secrets. Unexpected errors return a generic `500`. Shared error middleware logs a generated request ID, HTTP method, route template, error category, allowlisted operational error code and source locations. The same request ID is returned in `X-Request-Id`. Error messages, raw stacks, SQL, request bodies, headers, parameter values, URLs and connection strings are excluded.
 
-Tests cover both role logins, invalid input and credentials, authentication failures, same-academy access, cross-academy denial, manager listing, accountant denial, and database role/membership changes. Fixtures use random identities in the separate test database. This feature does not provide registration, password reset, refresh tokens or logout/revocation; credentials expire after one hour. Rotate the signing secret to invalidate all credentials.
+Tests cover both role logins, invalid input and credentials, authentication failures, same-academy access, cross-academy denial, manager listing, accountant denial, and database role/membership changes. Fixtures use random identities in the separate test database. Each spec creates its own fixtures; shared teardown deletes only those owned IDs after every test. Fixture setup is transactional so partial failures roll back without leaving records behind. This feature does not provide registration, password reset, refresh tokens or logout/revocation; credentials expire after one hour. Rotate the signing secret to invalidate all credentials.
+
+Login attempts are limited to 30 per client IP per 15 minutes, including successful and invalid-input attempts. Excess attempts receive `429` with `{ "error": "Too many login attempts" }` and a `Retry-After` header. The in-memory limiter is per process and resets on restart. Express does not trust forwarded IP headers; configure a trusted proxy and a shared limiter store before running multiple instances behind a proxy.

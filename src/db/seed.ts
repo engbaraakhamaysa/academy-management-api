@@ -1,9 +1,11 @@
-import { db, pool } from './client.js';
-import { academies, users, academyMemberships } from './schema.js';
-import { hashPassword } from '../modules/auth/password.service.js';
+import 'dotenv/config';
+import { assertLocalSeedTarget } from './local-seed-target.js';
+import { academies, users, academyMemberships } from './schema/index.js';
+import { hashPassword } from '../modules/auth/password-hash.js';
 
+assertLocalSeedTarget(process.env);
+const { db, pool } = await import('./client.js');
 try {
-  if (process.env.NODE_ENV === 'production') throw new Error('Local seed cannot run in production');
   const password = process.env.LOCAL_SEED_PASSWORD;
   if (!password || password.length < 12) throw new Error('Set LOCAL_SEED_PASSWORD to at least 12 characters');
   const passwordHash = await hashPassword(password);

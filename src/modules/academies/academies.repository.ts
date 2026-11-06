@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm';
 import { db } from '../../db/client.js';
-import { academies, academyMemberships, users } from '../../db/schema.js';
+import { academies, academyMemberships, users } from '../../db/schema/index.js';
 export async function findMembership(academyId: string, userId: string) {
   const [membership] = await db.select({ academy: { id: academies.id, name: academies.name }, role: academyMemberships.role })
     .from(academyMemberships).innerJoin(academies, eq(academies.id, academyMemberships.academyId))

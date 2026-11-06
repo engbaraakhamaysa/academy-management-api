@@ -4,13 +4,13 @@ import { randomUUID } from 'node:crypto';
 import { eq, and } from 'drizzle-orm';
 import { app } from '../../app.js';
 import { db } from '../../db/client.js';
-import { academyMemberships } from '../../db/schema.js';
+import { academyMemberships } from '../../db/schema/index.js';
 import { fixture } from '../../../spec/fixtures.js';
-import { authKey, issueCredential } from '../auth/credential.service.js';
+import { authKey, issueCredential } from '../auth/auth-token.js';
 describe('Academy authorization', () => {
   let data: Awaited<ReturnType<typeof fixture>>;
   let manager: string; let accountant: string;
-  beforeAll(async () => {
+  beforeEach(async () => {
     data = await fixture();
     async function login(email: string) {
       const response = await request(app).post('/auth/login').send({ email, password: data.password }).expect(200);
