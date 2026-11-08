@@ -1,4 +1,4 @@
-import type { findMembership } from '../modules/academies/academies.repository.js';
+import type { findMembership } from "../modules/academies/academies.repository.js";
 
 declare global {
   namespace Express {

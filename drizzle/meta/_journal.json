@@ -8,6 +8,34 @@
       "when": 1793977082240,
       "tag": "0000_absent_triton",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793980123638,
+      "tag": "0001_violet_shard",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793980333869,
+      "tag": "0002_talented_tomas",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793980600420,
+      "tag": "0003_solid_talisman",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793980895586,
+      "tag": "0004_youthful_klaw",
+      "breakpoints": true
     }
   ]
 }
